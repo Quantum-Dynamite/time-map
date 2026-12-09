@@ -6,6 +6,8 @@ suit AI or automation, and what that time costs a year.
 
 The live version is at [quantumdynamite.com/time-map](https://quantumdynamite.com/time-map).
 
+![A sample Time Map for a made-up nine-person plumbing company: up to 37 working weeks a year in tasks that could come off the owner's plate, with a bar for each task grouped by verdict](docs/sample-map.png)
+
 This repository is the calculator on its own. It runs entirely in the browser:
 your answers are never saved or sent anywhere, and there is no AI inside it. Every verdict
 comes from a fixed menu and fixed rules you can read in `src/timemap/`.
