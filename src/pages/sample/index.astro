@@ -1,0 +1,38 @@
+---
+// A sample Time Map with made-up answers, for judging the look.
+import Base from '../../layouts/Base.astro';
+import '../../styles/timemap.css';
+---
+<Base title="Sample Time Map" description="A sample Time Map: where a small business's hours go, which tasks suit AI, and what that time costs per year.">
+  <div class="tm-page">
+    <div class="tm-bar no-print">
+      <a href="../">&larr; Make your own map</a>
+      <button class="btn btn-outline" type="button" id="tm-print">Print this map</button>
+    </div>
+    <div class="tm-sample-note no-print">
+      <p>This is a sample. The business and its answers are made up.</p>
+      <nav class="tm-styles" aria-label="Sample business">
+        <span>Business:</span>
+        <a href="?size=small" data-size="small">9 people</a>
+        <a href="?size=large" data-size="large">40 people</a>
+      </nav>
+    </div>
+    <div id="time-map"></div>
+    <noscript><p style="padding:24px">The Time Map needs JavaScript turned on to draw the map.</p></noscript>
+  </div>
+</Base>
+
+<script>
+  import { renderTimeMap } from '../../timemap/render.js';
+  import { sampleMap, sampleLargeMap } from '../../timemap/sample.js';
+
+  // ?size=large shows a bigger made-up business.
+  const params = new URLSearchParams(location.search);
+  const size = params.get('size') === 'large' ? 'large' : 'small';
+  document.querySelectorAll('[data-size]').forEach((a) => {
+    a.setAttribute('aria-current', String(a.dataset.size === size));
+    a.href = `?size=${a.dataset.size}`;
+  });
+  renderTimeMap(document.getElementById('time-map'), size === 'large' ? sampleLargeMap : sampleMap);
+  document.getElementById('tm-print').addEventListener('click', () => window.print());
+</script>

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+*.log
+
+# Never commit keys or local settings
+.env
+.env.*
+*.pem
+*.key
+service-account*.json
+application_default_credentials.json
+client_secret*.json

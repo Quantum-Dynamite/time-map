@@ -1,0 +1,48 @@
+---
+// The Time Map: a short form, then the owner's map and report.
+// This version runs entirely in the browser. Nothing is saved or sent anywhere.
+import Base from '../layouts/Base.astro';
+import '../styles/timemap.css';
+---
+<Base title="Time Map" description="A four minute tool for small business owners: see where your hours go, which tasks a tool could take on, and what that time costs a year.">
+  <div class="tm-page">
+    <div class="tm-bar no-print">
+      <a href="sample/">See a sample map</a>
+      <div class="tm-bar-actions" id="tm-map-actions" hidden>
+        <button class="btn btn-outline" type="button" id="tm-edit">Change my answers</button>
+        <button class="btn btn-outline" type="button" id="tm-print">Print this map</button>
+      </div>
+    </div>
+    <div id="time-map-form"></div>
+    <div id="time-map" hidden></div>
+    <noscript><p style="padding:24px">The Time Map needs JavaScript turned on.</p></noscript>
+  </div>
+</Base>
+
+<script>
+  import { mountTimeMapForm } from '../timemap/form.js';
+  import { renderTimeMap } from '../timemap/render.js';
+
+  const formRoot = document.getElementById('time-map-form');
+  const mapRoot = document.getElementById('time-map');
+  const actions = document.getElementById('tm-map-actions');
+
+  const form = mountTimeMapForm(formRoot, {
+    onDone(map) {
+      formRoot.hidden = true;
+      mapRoot.hidden = false;
+      actions.hidden = false;
+      renderTimeMap(mapRoot, map);
+      window.scrollTo({ top: 0 });
+    },
+  });
+
+  document.getElementById('tm-print').addEventListener('click', () => window.print());
+  document.getElementById('tm-edit').addEventListener('click', () => {
+    mapRoot.hidden = true;
+    mapRoot.innerHTML = '';
+    actions.hidden = true;
+    formRoot.hidden = false;
+    form.edit();
+  });
+</script>
